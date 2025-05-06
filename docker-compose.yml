@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:14
+    environment:
+      POSTGRES_USER: iot
+      POSTGRES_PASSWORD: iotpass
+      POSTGRES_DB: iot_db
+    ports:
+      - "5432:5432"
+
+  mosquitto:
+    image: eclipse-mosquitto
+    ports:
+      - "1883:1883"
+
+  backend:
+    build: ./backend
+    depends_on:
+      - db
+      - mosquitto
+    ports:
+      - "8000:8000"
+
+  mqtt_listener:
+    build: ./backend
+    command: ["python", "mqtt_consumer.py"]
+    depends_on:
+      - backend
+      - mosquitto
