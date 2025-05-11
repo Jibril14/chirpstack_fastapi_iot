@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>IoT Dashboard</title></head>
+<body>
+  <h1>Device Data</h1>
+  <div id="data"></div>
+  <script>
+    fetch("/all")
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("data").innerHTML = JSON.stringify(data, null, 2);
+      });
+  </script>
+</body>
+</html>
