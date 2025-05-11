@@ -1,5 +1,6 @@
 # This project provides a simple boilerplate to collect data from ChirpStack (via MQTT), store it in a PostgreSQL database, and display it on a basic web dashboard.
 
+![webdashboard](./images/sample.png)
 
 ## 📦 Features
 - Ingests MQTT data from ChirpStack
